@@ -17,7 +17,9 @@
     cancel.hidden = !hasServerUrl;
     openDirectly.hidden = !hasServerUrl;
     error.hidden = true;
-    if (focusInput) {
+    if (hasServerUrl) {
+      openDirectly.focus();
+    } else if (focusInput) {
       urlInput.focus();
     }
   }
@@ -78,6 +80,66 @@
     }
   });
 
+  function moveSettingsFocus(direction) {
+    var controls = form.querySelectorAll("input, button");
+    var focusableControls = [];
+    var i;
+    var currentIndex = -1;
+
+    for (i = 0; i < controls.length; i += 1) {
+      if (!controls[i].hidden && !controls[i].disabled) {
+        focusableControls.push(controls[i]);
+      }
+    }
+
+    if (focusableControls.length === 0) {
+      return;
+    }
+
+    for (i = 0; i < focusableControls.length; i += 1) {
+      if (focusableControls[i] === document.activeElement) {
+        currentIndex = i;
+        break;
+      }
+    }
+
+    if (currentIndex === -1) {
+      currentIndex = direction > 0 ? -1 : 0;
+    }
+
+    var nextIndex = (currentIndex + direction + focusableControls.length) %
+      focusableControls.length;
+    focusableControls[nextIndex].focus();
+  }
+
+  function moveButtonFocus(direction) {
+    var controls = form.querySelectorAll("button");
+    var focusableButtons = [];
+    var i;
+    var currentIndex = -1;
+
+    for (i = 0; i < controls.length; i += 1) {
+      if (!controls[i].hidden && !controls[i].disabled) {
+        focusableButtons.push(controls[i]);
+      }
+    }
+
+    for (i = 0; i < focusableButtons.length; i += 1) {
+      if (focusableButtons[i] === document.activeElement) {
+        currentIndex = i;
+        break;
+      }
+    }
+
+    if (currentIndex === -1 || focusableButtons.length < 2) {
+      return;
+    }
+
+    var nextIndex = (currentIndex + direction + focusableButtons.length) %
+      focusableButtons.length;
+    focusableButtons[nextIndex].focus();
+  }
+
   window.addEventListener("keydown", function (event) {
     if (event.key === "ColorF0Red" || event.keyCode === 403) {
       event.preventDefault();
@@ -86,6 +148,25 @@
       } else {
         hideSettings();
       }
+      return;
+    }
+
+    if (!settings.hidden &&
+        (event.key === "ArrowDown" || event.key === "Down" || event.keyCode === 40)) {
+      event.preventDefault();
+      moveSettingsFocus(1);
+    } else if (!settings.hidden &&
+        (event.key === "ArrowUp" || event.key === "Up" || event.keyCode === 38)) {
+      event.preventDefault();
+      moveSettingsFocus(-1);
+    } else if (!settings.hidden && document.activeElement.tagName === "BUTTON" &&
+        (event.key === "ArrowRight" || event.key === "Right" || event.keyCode === 39)) {
+      event.preventDefault();
+      moveButtonFocus(1);
+    } else if (!settings.hidden && document.activeElement.tagName === "BUTTON" &&
+        (event.key === "ArrowLeft" || event.key === "Left" || event.keyCode === 37)) {
+      event.preventDefault();
+      moveButtonFocus(-1);
     }
   });
 
