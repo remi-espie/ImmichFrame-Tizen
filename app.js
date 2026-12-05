@@ -8,12 +8,14 @@
   var urlInput = document.getElementById("server-url");
   var error = document.getElementById("error");
   var cancel = document.getElementById("cancel");
+  var openDirectly = document.getElementById("open-directly");
   var settingsToggle = document.getElementById("settings-toggle");
   var hasServerUrl = false;
 
   function showSettings(focusInput) {
     settings.hidden = false;
     cancel.hidden = !hasServerUrl;
+    openDirectly.hidden = !hasServerUrl;
     error.hidden = true;
     if (focusInput) {
       urlInput.focus();
@@ -69,6 +71,12 @@
   });
 
   cancel.addEventListener("click", hideSettings);
+
+  openDirectly.addEventListener("click", function () {
+    if (frame.src) {
+      window.location.assign(frame.src);
+    }
+  });
 
   window.addEventListener("keydown", function (event) {
     if (event.key === "ColorF0Red" || event.keyCode === 403) {
