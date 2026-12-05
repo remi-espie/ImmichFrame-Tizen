@@ -1,0 +1,20 @@
+{
+  "name": "immichframe-tizenbrew",
+  "version": "0.1.0",
+  "description": "A TizenBrew application module for viewing an ImmichFrame server on Samsung TVs",
+  "packageType": "app",
+  "appName": "ImmichFrame",
+  "appPath": "index.html",
+  "keywords": [
+    "immichframe",
+    "immich",
+    "tizen",
+    "tizenbrew",
+    "smart-tv",
+    "photo-frame"
+  ],
+  "keys": [
+    "ColorF0Red"
+  ],
+  "license": "MIT"
+}

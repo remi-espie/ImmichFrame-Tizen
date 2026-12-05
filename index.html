@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="theme-color" content="#090b10">
+    <title>ImmichFrame</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <iframe
+        id="frame"
+        title="ImmichFrame"
+        allow="autoplay; fullscreen"
+        referrerpolicy="no-referrer"
+      ></iframe>
+
+      <button id="settings-toggle" type="button" aria-label="Configure ImmichFrame">
+        Settings
+      </button>
+
+      <section id="settings" class="settings" aria-labelledby="heading" hidden>
+        <form id="settings-form">
+          <h1 id="heading">Connect to ImmichFrame</h1>
+          <p>Enter the base URL of your ImmichFrame server.</p>
+          <label for="server-url">ImmichFrame URL</label>
+          <input
+            id="server-url"
+            name="server-url"
+            type="url"
+            inputmode="url"
+            autocomplete="url"
+            placeholder="http://192.168.1.1:8080"
+            required
+          >
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="submit">Connect</button>
+            <button id="cancel" class="secondary" type="button" hidden>Cancel</button>
+          </div>
+          <p class="hint">Press the red button on your remote to open these settings.</p>
+        </form>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
